@@ -1,0 +1,410 @@
+[gd_scene format=3 uid="uid://r8o6qg5audma"]
+
+[ext_resource type="Script" uid="uid://c05gc725bcknv" path="res://Scripts/touch_controls.gd" id="1_ue6oa"]
+[ext_resource type="Script" uid="uid://dx8xyb23vyjom" path="res://Scripts/game_ui.gd" id="1_x63ue"]
+[ext_resource type="Script" uid="uid://jajuvmbv3n61" path="res://Scripts/crosshair.gd" id="2_oaw30"]
+[ext_resource type="Script" uid="uid://ls70686lruls" path="res://Scripts/inventory_screen.gd" id="3_xjnnq"]
+[ext_resource type="Texture2D" uid="uid://26uw4ms3dkra" path="res://JumpIcon.png" id="4_3t1kc"]
+[ext_resource type="Script" uid="uid://djsmmkyj8h8bx" path="res://Scripts/hotbar.gd" id="5_gjn1n"]
+[ext_resource type="Script" uid="uid://cgqsye4k88ml2" path="res://Scripts/touch_button.gd" id="5_rxsu6"]
+[ext_resource type="Script" uid="uid://dwvttipaj6iej" path="res://Scripts/omnitool_hud.gd" id="6_1t2s1"]
+[ext_resource type="Texture2D" uid="uid://brmn2vya2nyui" path="res://Mine.png" id="8_dvsk4"]
+[ext_resource type="PackedScene" uid="uid://bi7rgflfts01t" path="res://Scenes/game_hud.tscn" id="9_cjtla"]
+[ext_resource type="Texture2D" uid="uid://du1uo7l060jyg" path="res://Dummy.png" id="11_74ohg"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dvsk4"]
+load_path = "res://.godot/imported/Joystick1.png-3feffa0ffe65a5c084f9fd37ac4bc3a4.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_74ohg"]
+load_path = "res://.godot/imported/Joystick2.png-93447a413926aee0a36ce9f445793c3b.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_do755"]
+texture = ExtResource("4_3t1kc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dcvys"]
+texture = ExtResource("8_dvsk4")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x63ue"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gjn1n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1t2s1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3t1kc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rxsu6"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_x63ue"]
+load_path = "res://.godot/imported/InvIcon.png-f061780a295a0b929268bb1d63736143.ctex"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dvsk4"]
+bg_color = Color(0.078431375, 0.16862746, 0.2627451, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.03137255, 0.08235294, 0.13333334, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_74ohg"]
+bg_color = Color(0.078431375, 0.16862746, 0.2627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cjtla"]
+bg_color = Color(0.03137255, 0.08235294, 0.13333334, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.03137255, 0.41960785, 0.61960787, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btved"]
+bg_color = Color(0.05490196, 0.12156863, 0.2, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_74ohg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vmear"]
+bg_color = Color(0.078431375, 0.16862746, 0.2627451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1882353, 0.29411766, 0.38431373, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i7rur"]
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.03137255, 0.41960785, 0.61960787, 1)
+
+[node name="GameUI" type="CanvasLayer" unique_id=1939313052]
+script = ExtResource("1_x63ue")
+metadata/_edit_vertical_guides_ = [-196.0]
+
+[node name="Controls" type="Control" parent="." unique_id=26706657 node_paths=PackedStringArray("jump_button", "mine_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ue6oa")
+jump_button = NodePath("../JumpButton")
+mine_button = NodePath("../MineButton")
+joystick_base = SubResource("CompressedTexture2D_dvsk4")
+joystick_knob = SubResource("CompressedTexture2D_74ohg")
+
+[node name="Crosshair" type="Control" parent="." unique_id=192286119]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_oaw30")
+
+[node name="JumpButton" type="Panel" parent="." unique_id=362126407]
+custom_minimum_size = Vector2(140, 140)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -240.0
+offset_right = -100.0
+offset_bottom = -100.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_do755")
+script = ExtResource("5_rxsu6")
+
+[node name="MineButton" type="Panel" parent="." unique_id=1373064136]
+custom_minimum_size = Vector2(100, 100)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -370.0
+offset_right = -110.0
+offset_bottom = -270.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_dcvys")
+script = ExtResource("5_rxsu6")
+
+[node name="InventoryButton" type="Button" parent="." unique_id=2006084282]
+custom_minimum_size = Vector2(80, 80)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -142.0
+offset_top = 80.0
+offset_right = -59.0
+offset_bottom = 160.0
+grow_horizontal = 0
+mouse_force_pass_scroll_events = false
+theme_override_styles/normal = SubResource("StyleBoxEmpty_x63ue")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_gjn1n")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1t2s1")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3t1kc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rxsu6")
+icon = SubResource("CompressedTexture2D_x63ue")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("5_rxsu6")
+
+[node name="GameHUD" parent="." unique_id=814210846 instance=ExtResource("9_cjtla")]
+
+[node name="OmniToolHUD" type="PanelContainer" parent="." unique_id=1649990882]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -153.0
+offset_top = -178.0
+offset_right = 153.0
+offset_bottom = -112.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dvsk4")
+script = ExtResource("6_1t2s1")
+
+[node name="Margin" type="MarginContainer" parent="OmniToolHUD" unique_id=749576092]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="OmniToolHUD/Margin" unique_id=1277734693]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PowerButton" type="Button" parent="OmniToolHUD/Margin/HBox" unique_id=1407824111]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_74ohg")
+text = "Power"
+script = ExtResource("5_rxsu6")
+circular = false
+
+[node name="Info" type="VBoxContainer" parent="OmniToolHUD/Margin/HBox" unique_id=1546180682]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="OmniToolHUD/Margin/HBox/Info" unique_id=795809672]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="EnergyBar" type="ProgressBar" parent="OmniToolHUD/Margin/HBox/Info" unique_id=1857179]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 16)
+layout_mode = 2
+show_percentage = false
+
+[node name="Marker" type="ColorRect" parent="OmniToolHUD/Margin/HBox/Info/EnergyBar" unique_id=256030859]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(2, 16)
+layout_mode = 0
+offset_right = 2.0
+offset_bottom = 16.0
+color = Color(1, 1, 1, 0.70000005)
+
+[node name="InventoryScreen" type="Control" parent="." unique_id=206238438]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_xjnnq")
+
+[node name="Dim" type="ColorRect" parent="InventoryScreen" unique_id=1240401984]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65000004)
+
+[node name="Panel" type="PanelContainer" parent="InventoryScreen" unique_id=361207806]
+custom_minimum_size = Vector2(750, 500)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -375.0
+offset_top = -280.0
+offset_right = 375.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cjtla")
+
+[node name="Margin" type="MarginContainer" parent="InventoryScreen/Panel" unique_id=1005251971]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="InventoryScreen/Panel/Margin" unique_id=401087087]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Header" type="HBoxContainer" parent="InventoryScreen/Panel/Margin/VBox" unique_id=185825757]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="InventoryScreen/Panel/Margin/VBox/Header" unique_id=321210106]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Inventory"
+
+[node name="CloseButton" type="Button" parent="InventoryScreen/Panel/Margin/VBox/Header" unique_id=425302582]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9219253, 0.35749066, 0.42648375, 1)
+theme_override_font_sizes/font_size = 30
+text = "X"
+
+[node name="Body" type="HBoxContainer" parent="InventoryScreen/Panel/Margin/VBox" unique_id=1338967704]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="Left" type="VBoxContainer" parent="InventoryScreen/Panel/Margin/VBox/Body" unique_id=531751885]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EquipmentSection" type="PanelContainer" parent="InventoryScreen/Panel/Margin/VBox/Body/Left" unique_id=672988820]
+custom_minimum_size = Vector2(260, 212)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_btved")
+
+[node name="EquipRow" type="HBoxContainer" parent="InventoryScreen/Panel/Margin/VBox/Body/Left/EquipmentSection" unique_id=816304253]
+custom_minimum_size = Vector2(260, 212)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EquipLeft" type="VBoxContainer" parent="InventoryScreen/Panel/Margin/VBox/Body/Left/EquipmentSection/EquipRow" unique_id=256119552]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DummyFrame" type="PanelContainer" parent="InventoryScreen/Panel/Margin/VBox/Body/Left/EquipmentSection/EquipRow" unique_id=710495718]
+custom_minimum_size = Vector2(110, 212)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_74ohg")
+
+[node name="Dummy" type="TextureRect" parent="InventoryScreen/Panel/Margin/VBox/Body/Left/EquipmentSection/EquipRow/DummyFrame" unique_id=351955487]
+modulate = Color(0.03137255, 0.41960785, 0.61960787, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("11_74ohg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquipRight" type="VBoxContainer" parent="InventoryScreen/Panel/Margin/VBox/Body/Left/EquipmentSection/EquipRow" unique_id=1326648660]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="InfoPanel" type="PanelContainer" parent="InventoryScreen/Panel/Margin/VBox/Body/Left" unique_id=1253111150]
+custom_minimum_size = Vector2(280, 192)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vmear")
+
+[node name="InfoMargin" type="MarginContainer" parent="InventoryScreen/Panel/Margin/VBox/Body/Left/InfoPanel" unique_id=739238599]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+
+[node name="InfoBox" type="VBoxContainer" parent="InventoryScreen/Panel/Margin/VBox/Body/Left/InfoPanel/InfoMargin" unique_id=2026035764]
+layout_mode = 2
+
+[node name="T1" type="Label" parent="InventoryScreen/Panel/Margin/VBox/Body/Left/InfoPanel/InfoMargin/InfoBox" unique_id=1840296558]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32941177, 0.78431374, 0.9607843, 1)
+theme_override_font_sizes/font_size = 22
+text = "Item Information:"
+
+[node name="NameLabel" type="Label" parent="InventoryScreen/Panel/Margin/VBox/Body/Left/InfoPanel/InfoMargin/InfoBox" unique_id=1521945491]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.972549, 0.9882353, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="DescLabel" type="RichTextLabel" parent="InventoryScreen/Panel/Margin/VBox/Body/Left/InfoPanel/InfoMargin/InfoBox" unique_id=687949744]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/default_color = Color(0.7607843, 0.8235294, 0.8784314, 1)
+fit_content = true
+
+[node name="DiscardButton" type="Button" parent="InventoryScreen/Panel/Margin/VBox/Body/Left/InfoPanel/InfoMargin/InfoBox" unique_id=153198628]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Discard"
+
+[node name="VSep" type="VSeparator" parent="InventoryScreen/Panel/Margin/VBox/Body" unique_id=9351176]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_i7rur")
+
+[node name="Grid" type="GridContainer" parent="InventoryScreen/Panel/Margin/VBox/Body" unique_id=46568116]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 6
+
+[node name="Hotbar" type="HBoxContainer" parent="." unique_id=801235348]
+process_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -70.0
+offset_right = 20.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 8
+script = ExtResource("5_gjn1n")

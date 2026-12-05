@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bnr7djkmkls3f"]
+
+[ext_resource type="Script" uid="uid://blp5kqk2nobch" path="res://Scripts/item_data.gd" id="1_st7ey"]
+
+[resource]
+script = ExtResource("1_st7ey")
+id = &"copper"
+display_name = "Copper"
+color = Color(0.78431374, 0.45490196, 0.22745098, 1)
+metadata/_custom_type_script = "uid://blp5kqk2nobch"

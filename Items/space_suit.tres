@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c7vqhxpsxb2a2"]
+
+[ext_resource type="Script" uid="uid://blp5kqk2nobch" path="res://Scripts/item_data.gd" id="1_ldx2x"]
+
+[resource]
+script = ExtResource("1_ldx2x")
+id = &"space_suit"
+display_name = "Space Suit"
+description = "Protects the player from radiation and extreme temperatures. Uses suit energy to maintain life-support protection."
+color = Color(0.9098039, 0.9098039, 0.9411765, 1)
+equippable = true
+discardable = false
+metadata/_custom_type_script = "uid://blp5kqk2nobch"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dbb254lgcvpvh"]
+
+[ext_resource type="Script" uid="uid://blp5kqk2nobch" path="res://Scripts/item_data.gd" id="1_ytwm8"]
+
+[resource]
+script = ExtResource("1_ytwm8")
+id = &"silica"
+display_name = "Silica"
+color = Color(0.7490196, 0.91764706, 0.9490196, 1)
+metadata/_custom_type_script = "uid://blp5kqk2nobch"

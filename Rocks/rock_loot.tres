@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://bw12kwotc3avo"]
+
+[ext_resource type="Script" uid="uid://blp5kqk2nobch" path="res://Scripts/item_data.gd" id="1_27dgu"]
+[ext_resource type="Script" uid="uid://dj3ralyabvkjv" path="res://Scripts/loot_table.gd" id="2_fhcrp"]
+[ext_resource type="Resource" uid="uid://dftceqibobl75" path="res://Items/iridium.tres" id="2_ywwsm"]
+[ext_resource type="Resource" uid="uid://bnr7djkmkls3f" path="res://Items/copper.tres" id="3_jitrf"]
+[ext_resource type="Resource" uid="uid://nlu8kfwgm0o7" path="res://Items/tungsten.tres" id="4_rbs8t"]
+[ext_resource type="Resource" uid="uid://cpefvrv3al3s6" path="res://Items/sulfur.tres" id="5_oxi2q"]
+
+[resource]
+script = ExtResource("2_fhcrp")
+items = Array[ExtResource("1_27dgu")]([ExtResource("2_ywwsm"), ExtResource("3_jitrf"), ExtResource("4_rbs8t"), ExtResource("5_oxi2q")])
+weights = Array[float]([45.0, 45.0, 5.0, 5.0])
+metadata/_custom_type_script = "uid://dj3ralyabvkjv"

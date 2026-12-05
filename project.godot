@@ -1,0 +1,46 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="PR4"
+config/features=PackedStringArray("4.7", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+PlayerInventory="*uid://dbyjte8s4eaxp"
+UIState="*uid://dkqdi346gftew"
+DebugTools="*uid://cqn3h01fkwo18"
+PlayerState="*uid://c8oqt3lrx5nr1"
+GameClock="*uid://cb5gh4uq1xycf"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="uid://dsbyoudpjrccm"
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="minable"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="mobile"

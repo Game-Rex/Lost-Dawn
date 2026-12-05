@@ -1,0 +1,59 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bj1fkjv0ytl44"]
+
+[sub_resource type="Gradient" id="Gradient_1np5q"]
+offsets = PackedFloat32Array(0, 0.16996694, 0.38258228, 0.59639376, 0.9644694)
+colors = PackedColorArray(0.32894996, 0.0001720915, 0.3720305, 1, 0.3624184, 0.21704558, 0.067377135, 1, 0.59057546, 0.32736653, 0.09723192, 1, 0.67258286, 0.39603803, 0.10106475, 1, 0.9328805, 0.6138635, 0.45213622, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_s7xpa"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7xt27"]
+noise = SubResource("FastNoiseLite_s7xpa")
+color_ramp = SubResource("Gradient_1np5q")
+seamless = true
+seamless_blend_skirt = 0.2
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lgr22"]
+noise_type = 3
+frequency = 0.08
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1rhfe"]
+noise = SubResource("FastNoiseLite_lgr22")
+color_ramp = SubResource("Gradient_1np5q")
+seamless = true
+seamless_blend_skirt = 0.2
+
+[sub_resource type="Gradient" id="Gradient_lgr22"]
+offsets = PackedFloat32Array(0, 0.16996694, 0.38258228, 0.59639376, 0.9644694)
+colors = PackedColorArray(3.85046e-07, 0.49024308, 0.54979205, 1, 0.5610668, 0.45935482, 0.33795583, 1, 0.6258005, 0.5481777, 0.4193033, 1, 0.75538564, 0.7046436, 0.62039834, 1, 0.9097188, 0.90971893, 0.90971893, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3dxm6"]
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1np5q"]
+noise = SubResource("FastNoiseLite_3dxm6")
+color_ramp = SubResource("Gradient_lgr22")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_03owx"]
+noise_type = 3
+frequency = 0.08
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m11v4"]
+noise = SubResource("FastNoiseLite_03owx")
+color_ramp = SubResource("Gradient_1np5q")
+seamless = true
+seamless_blend_skirt = 0.2
+
+[resource]
+diffuse_mode = 2
+albedo_color = Color(0.39772987, 0.44487387, 0.07049475, 1)
+albedo_texture = SubResource("NoiseTexture2D_7xt27")
+detail_enabled = true
+detail_mask = SubResource("NoiseTexture2D_1np5q")
+detail_uv_layer = 1
+detail_albedo = SubResource("NoiseTexture2D_1rhfe")
+detail_normal = SubResource("NoiseTexture2D_m11v4")
+uv1_scale = Vector3(0.08, 0.08, 0.08)
+uv1_triplanar = true
+uv2_scale = Vector3(1.5, 1.5, 1.5)
+uv2_triplanar = true

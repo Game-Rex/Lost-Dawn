@@ -1,0 +1,578 @@
+[gd_scene format=3 uid="uid://bv1qqi2641fx1"]
+
+[ext_resource type="Script" uid="uid://cptokrfk8v4ou" path="res://Scripts/player.gd" id="1_v1gob"]
+[ext_resource type="Material" uid="uid://c6tclhhs2sw1x" path="res://rust.tres" id="2_jw32o"]
+[ext_resource type="Script" uid="uid://b4nltglyrrlpt" path="res://Scripts/miner.gd" id="2_vy5pj"]
+[ext_resource type="Script" uid="uid://bicf3lr6csum4" path="res://Scripts/ground_terrain.gd" id="3_50glp"]
+[ext_resource type="Script" uid="uid://b81l3gpqf8iuk" path="res://Scripts/crater_controller.gd" id="3_bmxlf"]
+[ext_resource type="Material" uid="uid://b3urn4eskbqbk" path="res://ground.tres" id="4_vy5pj"]
+[ext_resource type="Script" uid="uid://dra30phh62cf5" path="res://Scripts/crater_wall.gd" id="5_bmxlf"]
+[ext_resource type="PackedScene" uid="uid://r8o6qg5audma" path="res://Scenes/game_ui.tscn" id="6_4kpch"]
+[ext_resource type="Script" uid="uid://ckvqhrqg5yfh3" path="res://Scripts/day_night_cycle.gd" id="7_jw32o"]
+[ext_resource type="PackedScene" uid="uid://bj0cgh3gv61k3" path="res://Scenes/rock.tscn" id="8_50glp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cm0pq"]
+sky_top_color = Color(0.23137255, 0.12156863, 0.36862746, 1)
+sky_horizon_color = Color(0.8509804, 0.5019608, 0.22745098, 1)
+ground_bottom_color = Color(0.16470589, 0.101960786, 0.18039216, 1)
+ground_horizon_color = Color(0.8509804, 0.5019608, 0.22745098, 1)
+
+[sub_resource type="Sky" id="Sky_vy5pj"]
+sky_material = SubResource("ProceduralSkyMaterial_cm0pq")
+
+[sub_resource type="Environment" id="Environment_rxg2q"]
+background_mode = 2
+background_color = Color(0.3879826, 0.56738234, 0.8262024, 1)
+background_energy_multiplier = 2.0
+sky = SubResource("Sky_vy5pj")
+ambient_light_source = 2
+ambient_light_color = Color(0.38017213, 0.3728196, 0.4879579, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.5
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.6039216, 0.3529412, 0.41568628, 1)
+fog_sky_affect = 0.3
+adjustment_enabled = true
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g7b7a"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="Gradient" id="Gradient_fos0i"]
+offsets = PackedFloat32Array(0, 0.28534624, 0.58788013, 1)
+colors = PackedColorArray(0.41913855, 0.48781788, 0.31603265, 1, 0.5218435, 0.5912149, 0.34493363, 1, 0.68055445, 0.716671, 0.47972727, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_trn2v"]
+noise_type = 3
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4fwhd"]
+noise = SubResource("FastNoiseLite_trn2v")
+color_ramp = SubResource("Gradient_fos0i")
+
+[sub_resource type="Gradient" id="Gradient_03owx"]
+offsets = PackedFloat32Array(0, 0.13392775, 0.60859025, 1)
+colors = PackedColorArray(0.41913855, 0.48781788, 0.31603265, 1, 0.5218435, 0.5912149, 0.34493363, 1, 0.68055445, 0.716671, 0.47972727, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wkp8b"]
+noise_type = 3
+seed = 1
+frequency = 0.04
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_20pc6"]
+noise = SubResource("FastNoiseLite_wkp8b")
+color_ramp = SubResource("Gradient_03owx")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_5vvyt"]
+offsets = PackedFloat32Array(0, 0.28534624, 0.58788013, 1)
+colors = PackedColorArray(0.41913855, 0.48781788, 0.31603265, 1, 0.5218435, 0.5912149, 0.34493363, 1, 0.68055445, 0.716671, 0.47972727, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_c6i3y"]
+noise_type = 3
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_c2ibq"]
+noise = SubResource("FastNoiseLite_c6i3y")
+color_ramp = SubResource("Gradient_5vvyt")
+
+[sub_resource type="Gradient" id="Gradient_j4qnp"]
+offsets = PackedFloat32Array(0, 0.27492476, 0.6193789, 1)
+colors = PackedColorArray(0.41913855, 0.48781788, 0.31603265, 1, 0.5218435, 0.5912149, 0.34493363, 1, 0.68055445, 0.716671, 0.47972727, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fpfj3"]
+noise_type = 3
+frequency = 0.05
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sc1dx"]
+noise = SubResource("FastNoiseLite_fpfj3")
+color_ramp = SubResource("Gradient_j4qnp")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trn2v"]
+diffuse_mode = 2
+albedo_color = Color(0.6394213, 0.6940419, 0.49799043, 1)
+albedo_texture = SubResource("NoiseTexture2D_4fwhd")
+detail_enabled = true
+detail_mask = SubResource("NoiseTexture2D_c2ibq")
+detail_uv_layer = 1
+detail_albedo = SubResource("NoiseTexture2D_20pc6")
+detail_normal = SubResource("NoiseTexture2D_sc1dx")
+uv1_scale = Vector3(0.08, 0.08, 0.08)
+uv1_triplanar = true
+uv2_scale = Vector3(1.2, 1.2, 1.2)
+uv2_triplanar = true
+
+[sub_resource type="Gradient" id="Gradient_bmxlf"]
+offsets = PackedFloat32Array(0, 0.16996694, 0.38258228, 0.59639376, 0.9644694)
+colors = PackedColorArray(0, 0, 0, 1, 0.53998697, 0.37859672, 0.31164747, 1, 0.734805, 0.45910656, 0.2951568, 1, 0.82135546, 0.5025502, 0.2944967, 1, 0.6862821, 0.44989324, 0.21948335, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_s7xpa"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7xt27"]
+noise = SubResource("FastNoiseLite_s7xpa")
+color_ramp = SubResource("Gradient_bmxlf")
+seamless = true
+seamless_blend_skirt = 0.2
+
+[sub_resource type="Gradient" id="Gradient_4kpch"]
+offsets = PackedFloat32Array(0, 0.16996694, 0.38258228, 0.59639376, 0.9644694)
+colors = PackedColorArray(0, 0, 0, 1, 0.53998697, 0.37859672, 0.31164747, 1, 0.734805, 0.45910656, 0.2951568, 1, 0.82135546, 0.5025502, 0.2944967, 1, 0.6862821, 0.44989324, 0.21948335, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lgr22"]
+noise_type = 3
+frequency = 0.08
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_trn2v"]
+noise = SubResource("FastNoiseLite_lgr22")
+color_ramp = SubResource("Gradient_4kpch")
+seamless = true
+seamless_blend_skirt = 0.2
+
+[sub_resource type="Gradient" id="Gradient_lgr22"]
+offsets = PackedFloat32Array(0, 0.16996694, 0.38258228, 0.59639376, 0.9644694)
+colors = PackedColorArray(3.85046e-07, 0.49024308, 0.54979205, 1, 0.5610668, 0.45935482, 0.33795583, 1, 0.6258005, 0.5481777, 0.4193033, 1, 0.75538564, 0.7046436, 0.62039834, 1, 0.9097188, 0.90971893, 0.90971893, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3dxm6"]
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fos0i"]
+noise = SubResource("FastNoiseLite_3dxm6")
+color_ramp = SubResource("Gradient_lgr22")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_3dxm6"]
+offsets = PackedFloat32Array(0, 0.16996694, 0.38258228, 0.59639376, 0.9644694)
+colors = PackedColorArray(0, 0, 0, 1, 0.53998697, 0.37859672, 0.31164747, 1, 0.734805, 0.45910656, 0.2951568, 1, 0.82135546, 0.5025502, 0.2944967, 1, 0.6862821, 0.44989324, 0.21948335, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_03owx"]
+noise_type = 3
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wkp8b"]
+noise = SubResource("FastNoiseLite_03owx")
+color_ramp = SubResource("Gradient_3dxm6")
+seamless = true
+seamless_blend_skirt = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vy5pj"]
+diffuse_mode = 2
+albedo_color = Color(0.53295356, 0.38233414, 0.13641486, 1)
+albedo_texture = SubResource("NoiseTexture2D_7xt27")
+detail_enabled = true
+detail_mask = SubResource("NoiseTexture2D_fos0i")
+detail_uv_layer = 1
+detail_albedo = SubResource("NoiseTexture2D_trn2v")
+detail_normal = SubResource("NoiseTexture2D_wkp8b")
+uv1_scale = Vector3(0.08, 0.08, 0.08)
+uv1_triplanar = true
+uv2_scale = Vector3(1.5, 1.5, 1.5)
+uv2_triplanar = true
+
+[node name="Main" type="Node3D" unique_id=1128802951]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1113176667]
+environment = SubResource("Environment_rxg2q")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2028025916]
+transform = Transform3D(0.8660254, 0.40957597, -0.2867882, 0, 0.5735764, 0.81915194, 0.5, -0.70940644, 0.4967317, 0, 200, 0)
+light_color = Color(1, 0.6901961, 0.47843137, 1)
+shadow_enabled = true
+shadow_opacity = 0.4
+directional_shadow_mode = 0
+
+[node name="DayNightCycle" type="Node" parent="." unique_id=552740983 node_paths=PackedStringArray("sun", "world_env")]
+script = ExtResource("7_jw32o")
+sun = NodePath("../Sun")
+world_env = NodePath("../WorldEnvironment")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1278702482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+script = ExtResource("1_v1gob")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1628201434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_g7b7a")
+
+[node name="CameraPivot" type="Node3D" parent="Player" unique_id=673340492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot" unique_id=969035878]
+
+[node name="Miner" type="Node" parent="Player" unique_id=748268515 node_paths=PackedStringArray("camera")]
+script = ExtResource("2_vy5pj")
+camera = NodePath("../CameraPivot/Camera3D")
+
+[node name="Crater" type="CSGCombiner3D" parent="." unique_id=1356979432 node_paths=PackedStringArray("block", "pit", "ground", "wall")]
+use_collision = true
+script = ExtResource("3_bmxlf")
+block = NodePath("Block")
+pit = NodePath("Pit")
+ground = NodePath("../GroundTerrain")
+wall = NodePath("../CraterWall")
+
+[node name="Block" type="CSGBox3D" parent="Crater" unique_id=983277635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
+size = Vector3(400, 60, 400)
+material = SubResource("StandardMaterial3D_trn2v")
+
+[node name="Pit" type="CSGCylinder3D" parent="Crater" unique_id=2058758333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
+operation = 2
+radius = 70.0
+height = 60.0
+sides = 48
+material = ExtResource("2_jw32o")
+
+[node name="GroundTerrain" type="Node3D" parent="." unique_id=596617796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+script = ExtResource("3_50glp")
+size = 160.0
+noise_amplitude = 1.8
+noise_scale = 25.0
+pit_radius = 74.0
+ground_material = ExtResource("4_vy5pj")
+
+[node name="CraterWall" type="Node3D" parent="." unique_id=1462555481]
+script = ExtResource("5_bmxlf")
+radius = 64.0
+amplitude = 5.0
+feature_scale = 40.0
+wall_material = SubResource("StandardMaterial3D_vy5pj")
+
+[node name="Rocks" type="Node3D" parent="." unique_id=1627773938]
+
+[node name="Rock1" parent="Rocks" unique_id=591543110 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 14)
+height = 9.0
+width_ratio = 0.65
+
+[node name="Rock2" parent="Rocks" unique_id=257681038 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 7, 18)
+seed_value = 8
+height = 9.5
+width_ratio = 0.7000000000000001
+taper = 1.4
+roughness = 0.22
+lean = 0.25
+ledge_count = 8
+sides = 8
+
+[node name="Rock3" parent="Rocks" unique_id=1540492617 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 7, 28)
+seed_value = 17
+height = 11.0
+width_ratio = 0.75
+top_ratio = 0.26
+taper = 1.2
+roughness = 0.16
+lean = 0.14
+ledge_count = 7
+
+[node name="Rock4" parent="Rocks" unique_id=2125029607 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 7, 20)
+seed_value = 7
+height = 8.0
+width_ratio = 0.72
+top_ratio = 0.24
+taper = 1.4
+roughness = 0.25
+lean = 0.08
+ledge_count = 7
+
+[node name="Rock5" parent="Rocks" unique_id=903061386 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6, 36)
+seed_value = 24
+height = 12.5
+width_ratio = 0.6
+top_ratio = 0.3
+taper = 1.6
+roughness = 0.18
+lean = 0.14
+ledge_strength = 0.13
+sides = 8
+
+[node name="Rock6" parent="Rocks" unique_id=1623405881 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 7, 48)
+seed_value = 77
+height = 10.0
+width_ratio = 0.63
+top_ratio = 0.26
+taper = 1.3
+roughness = 0.25
+lean = 0.02
+ledge_count = 10
+ledge_strength = 0.12
+
+[node name="Rock7" parent="Rocks" unique_id=1839657992 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 6, 52)
+seed_value = 24
+height = 16.0
+width_ratio = 0.7000000000000001
+taper = 1.6
+lean = 0.06
+ledge_count = 9
+ledge_strength = 0.13
+
+[node name="Rock8" parent="Rocks" unique_id=1489765948 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.062487, 7.096081, 34.65042)
+seed_value = 29
+height = 10.0
+width_ratio = 0.64
+top_ratio = 0.24
+taper = 1.5
+roughness = 0.15
+lean = 0.08
+ledge_count = 3
+ledge_strength = 0.16
+
+[node name="Rock9" parent="Rocks" unique_id=1939594545 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 7, 21)
+seed_value = 7
+height = 8.0
+width_ratio = 0.72
+top_ratio = 0.24
+taper = 1.4
+roughness = 0.25
+lean = 0.08
+ledge_count = 7
+
+[node name="Rock10" parent="Rocks" unique_id=2104950716 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.811, 6, 40)
+seed_value = 30
+height = 13.0
+width_ratio = 0.64
+top_ratio = 0.32
+taper = 1.5
+roughness = 0.15
+lean = 0.08
+ledge_count = 3
+ledge_strength = 0.16
+
+[node name="Rock11" parent="Rocks" unique_id=1304271041 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.07434, 6.81689, 16.527887)
+seed_value = 17
+height = 10.0
+width_ratio = 0.75
+top_ratio = 0.26
+taper = 1.2
+roughness = 0.16
+lean = 0.14
+ledge_count = 7
+
+[node name="Rock12" parent="Rocks" unique_id=79707783 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.434, 6.5, 0)
+seed_value = 30
+height = 12.5
+width_ratio = 0.6
+top_ratio = 0.3
+taper = 1.6
+roughness = 0.18
+lean = 0.14
+ledge_strength = 0.13
+sides = 8
+
+[node name="Rock13" parent="Rocks" unique_id=837331220 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.470651, 6.611741, 4.6017323)
+height = 9.0
+width_ratio = 0.65
+
+[node name="Rock14" parent="Rocks" unique_id=1002035957 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 6, 32)
+seed_value = 24
+height = 16.0
+width_ratio = 0.7000000000000001
+taper = 1.6
+lean = 0.06
+ledge_count = 9
+ledge_strength = 0.13
+
+[node name="Rock15" parent="Rocks" unique_id=1624727679 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 7.5, 50)
+seed_value = 77
+height = 10.0
+width_ratio = 0.63
+top_ratio = 0.26
+taper = 1.3
+roughness = 0.25
+lean = 0.02
+ledge_count = 10
+ledge_strength = 0.12
+
+[node name="Rock16" parent="Rocks" unique_id=938941478 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 5, 24)
+seed_value = 8
+height = 9.5
+width_ratio = 0.7000000000000001
+taper = 1.4
+roughness = 0.22
+lean = 0.25
+ledge_count = 8
+sides = 8
+
+[node name="Rock17" parent="Rocks" unique_id=1408789632 instance=ExtResource("8_50glp")]
+transform = Transform3D(0.75116485, 0, -0.66011465, 0, 1, 0, 0.66011465, 0, 0.75116485, -55.526775, 2.2156525, -2.8949966)
+seed_value = 99
+height = 20.0
+top_ratio = 0.22000000000000003
+taper = 1.6
+roughness = 0.15
+lean = 0.08
+ledge_count = 7
+ledge_strength = 0.16
+
+[node name="Rock18" parent="Rocks" unique_id=1185804454 instance=ExtResource("8_50glp")]
+transform = Transform3D(0.75116485, 0, -0.66011465, 0, 1, 0, 0.66011465, 0, 0.75116485, -54.00002, 3.1041536, -11.945578)
+seed_value = 89
+height = 18.0
+width_ratio = 0.75
+top_ratio = 0.3
+taper = 1.6
+roughness = 0.15
+lean = 0.08
+ledge_count = 7
+ledge_strength = 0.16
+
+[node name="Rock19" parent="Rocks" unique_id=1571375911 instance=ExtResource("8_50glp")]
+transform = Transform3D(0.75116485, 0, -0.66011465, 0, 1, 0, 0.66011465, 0, 0.75116485, -49.003677, 3.1041536, -7.8657737)
+seed_value = 69
+height = 15.0
+width_ratio = 0.75
+top_ratio = 0.3
+taper = 1.6
+roughness = 0.15
+lean = 0.08
+ledge_count = 7
+ledge_strength = 0.16
+
+[node name="Rock20" parent="Rocks" unique_id=758479168 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.94255, 4.4315605, -24.936798)
+seed_value = 30
+height = 12.5
+width_ratio = 0.6
+top_ratio = 0.3
+taper = 1.6
+roughness = 0.18
+lean = 0.14
+ledge_strength = 0.13
+sides = 8
+
+[node name="Rock21" parent="Rocks" unique_id=1988889856 instance=ExtResource("8_50glp")]
+transform = Transform3D(-0.0522404, 0, 0.9986345, 0, 1, 0, -0.9986345, 0, -0.0522404, -12.004, 5.9303246, -22)
+seed_value = 77
+height = 10.0
+width_ratio = 0.63
+top_ratio = 0.26
+taper = 1.3
+roughness = 0.25
+lean = 0.02
+ledge_count = 10
+ledge_strength = 0.12
+
+[node name="Rock22" parent="Rocks" unique_id=1078078937 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.385, 6, -10.465)
+seed_value = 8
+height = 9.5
+width_ratio = 0.7000000000000001
+taper = 1.4
+roughness = 0.22
+lean = 0.25
+ledge_count = 8
+sides = 8
+
+[node name="Rock23" parent="Rocks" unique_id=2139095785 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.847, 6, 0)
+seed_value = 30
+height = 12.5
+width_ratio = 0.6
+top_ratio = 0.3
+taper = 1.6
+roughness = 0.18
+lean = 0.14
+ledge_strength = 0.13
+sides = 8
+
+[node name="Rock24" parent="Rocks" unique_id=1573035952 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.705, 5, -42.288)
+seed_value = 17
+height = 10.0
+width_ratio = 0.75
+top_ratio = 0.26
+taper = 1.2
+roughness = 0.16
+lean = 0.14
+ledge_count = 7
+
+[node name="Rock25" parent="Rocks" unique_id=843845376 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.092, 6, -40.709)
+seed_value = 29
+height = 10.0
+width_ratio = 0.64
+top_ratio = 0.24
+taper = 1.5
+roughness = 0.15
+lean = 0.08
+ledge_count = 3
+ledge_strength = 0.16
+
+[node name="Rock26" parent="Rocks" unique_id=799212389 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.901638, 6.5, -53.966255)
+seed_value = 30
+height = 12.5
+width_ratio = 0.6
+top_ratio = 0.3
+taper = 1.6
+roughness = 0.18
+lean = 0.14
+ledge_strength = 0.13
+sides = 8
+
+[node name="Rock27" parent="Rocks" unique_id=877886617 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.264503, 7, -29.481611)
+seed_value = 30
+height = 16.0
+width_ratio = 0.64
+top_ratio = 0.32
+taper = 1.5
+roughness = 0.15
+lean = 0.08
+ledge_count = 3
+ledge_strength = 0.16
+
+[node name="Rock28" parent="Rocks" unique_id=1310161178 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.813442, 7, -39.513382)
+seed_value = 17
+height = 11.0
+width_ratio = 0.75
+top_ratio = 0.26
+taper = 1.2
+roughness = 0.16
+lean = 0.14
+ledge_count = 7
+
+[node name="Rock29" parent="Rocks" unique_id=1528741253 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.59, 7.5, -21.881)
+seed_value = 29
+height = 10.0
+width_ratio = 0.64
+top_ratio = 0.24
+taper = 1.5
+roughness = 0.15
+lean = 0.08
+ledge_count = 3
+ledge_strength = 0.16
+
+[node name="Rock30" parent="Rocks" unique_id=1979529422 instance=ExtResource("8_50glp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.183, 7, -16.9387)
+seed_value = 24
+height = 16.0
+width_ratio = 0.7000000000000001
+taper = 1.6
+lean = 0.06
+ledge_count = 9
+ledge_strength = 0.13
+
+[node name="GameUI" parent="." unique_id=1939313052 instance=ExtResource("6_4kpch")]

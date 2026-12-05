@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://nlu8kfwgm0o7"]
+
+[ext_resource type="Script" uid="uid://blp5kqk2nobch" path="res://Scripts/item_data.gd" id="1_y38ws"]
+
+[resource]
+script = ExtResource("1_y38ws")
+id = &"tungsten"
+display_name = "Tungsten"
+color = Color(0.36862746, 0.39215687, 0.4392157, 1)
+metadata/_custom_type_script = "uid://blp5kqk2nobch"

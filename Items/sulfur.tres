@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cpefvrv3al3s6"]
+
+[ext_resource type="Script" uid="uid://blp5kqk2nobch" path="res://Scripts/item_data.gd" id="1_l2c2v"]
+
+[resource]
+script = ExtResource("1_l2c2v")
+id = &"sulfur"
+display_name = "Sulfur"
+color = Color(0.9019608, 0.8509804, 0.22745098, 1)
+metadata/_custom_type_script = "uid://blp5kqk2nobch"

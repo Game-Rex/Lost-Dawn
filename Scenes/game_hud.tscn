@@ -1,0 +1,343 @@
+[gd_scene format=3 uid="uid://bi7rgflfts01t"]
+
+[ext_resource type="Script" uid="uid://2rwtssslingh" path="res://Scripts/game_hud.gd" id="1_qmln0"]
+[ext_resource type="Script" uid="uid://dk3acs072lkom" path="res://Scripts/survival_row.gd" id="2_qecdm"]
+[ext_resource type="Script" uid="uid://dpi04rcygiq5f" path="res://Scripts/equipment_hud.gd" id="3_pef4c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qecdm"]
+bg_color = Color(0.078431375, 0.16862746, 0.2627451, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.14509805, 0.70980394, 0.9490196, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ae0to"]
+bg_color = Color(0, 0, 0, 0.3137255)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0eom"]
+bg_color = Color(0.06666667, 0.7607843, 0.38039216, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g7b7a"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sq0d6"]
+bg_color = Color(0, 0, 0, 0.3137255)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5e2ck"]
+bg_color = Color(0.87016857, 0.53965765, 1.92523e-07, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6tc0p"]
+bg_color = Color(0, 0, 0, 0.3137255)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgq5c"]
+bg_color = Color(0.2572973, 0.62108016, 0.9199567, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hsjaf"]
+bg_color = Color(0, 0, 0, 0.3137255)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4wiq2"]
+bg_color = Color(4.3317677e-06, 0.7881058, 0.72285104, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qecdm"]
+content_margin_left = 10.0
+content_margin_right = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pef4c"]
+bg_color = Color(0, 0, 0, 0.3137255)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6qx4q"]
+bg_color = Color(0.86229724, 0.86462593, 2.3102762e-06, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="GameHUD" type="Control" unique_id=814210846]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_qmln0")
+
+[node name="SurvivalHUD" type="PanelContainer" parent="." unique_id=1469866880]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 1
+offset_left = 50.0
+offset_top = 30.0
+offset_right = 331.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qecdm")
+
+[node name="Margin" type="MarginContainer" parent="SurvivalHUD" unique_id=992870536]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SurvivalHUD/Margin" unique_id=849772478]
+layout_mode = 2
+
+[node name="HealthRow" type="HBoxContainer" parent="SurvivalHUD/Margin/VBoxContainer" unique_id=932110747 node_paths=PackedStringArray("bar", "value_label")]
+layout_mode = 2
+script = ExtResource("2_qecdm")
+bar = NodePath("VBoxContainer/ProgressBar")
+value_label = NodePath("Percentage")
+
+[node name="Icon" type="Label" parent="SurvivalHUD/Margin/VBoxContainer/HealthRow" unique_id=2063285544]
+modulate = Color(0.14509805, 0.70980394, 0.9490196, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "🤍"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SurvivalHUD/Margin/VBoxContainer/HealthRow" unique_id=1003587192]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="SurvivalHUD/Margin/VBoxContainer/HealthRow/VBoxContainer" unique_id=358102533]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Health"
+
+[node name="ProgressBar" type="ProgressBar" parent="SurvivalHUD/Margin/VBoxContainer/HealthRow/VBoxContainer" unique_id=1668147140]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ae0to")
+theme_override_styles/fill = SubResource("StyleBoxFlat_a0eom")
+value = 100.0
+show_percentage = false
+
+[node name="Percentage" type="Label" parent="SurvivalHUD/Margin/VBoxContainer/HealthRow" unique_id=1584869152]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g7b7a")
+text = "100"
+
+[node name="FoodRow" type="HBoxContainer" parent="SurvivalHUD/Margin/VBoxContainer" unique_id=2132573227 node_paths=PackedStringArray("bar", "value_label")]
+layout_mode = 2
+script = ExtResource("2_qecdm")
+stat_id = "food"
+bar = NodePath("VBoxContainer/ProgressBar")
+value_label = NodePath("Percentage")
+
+[node name="Icon" type="Label" parent="SurvivalHUD/Margin/VBoxContainer/FoodRow" unique_id=2070117031]
+modulate = Color(0.14509805, 0.70980394, 0.9490196, 1)
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/line_spacing = 0
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 24
+text = "🍴"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SurvivalHUD/Margin/VBoxContainer/FoodRow" unique_id=15426057]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Label" type="Label" parent="SurvivalHUD/Margin/VBoxContainer/FoodRow/VBoxContainer" unique_id=182318286]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Food"
+
+[node name="ProgressBar" type="ProgressBar" parent="SurvivalHUD/Margin/VBoxContainer/FoodRow/VBoxContainer" unique_id=1502282355]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_sq0d6")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5e2ck")
+value = 50.0
+show_percentage = false
+
+[node name="Percentage" type="Label" parent="SurvivalHUD/Margin/VBoxContainer/FoodRow" unique_id=1292216246]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g7b7a")
+text = "50"
+
+[node name="WaterRow" type="HBoxContainer" parent="SurvivalHUD/Margin/VBoxContainer" unique_id=820688609 node_paths=PackedStringArray("bar", "value_label")]
+layout_mode = 2
+script = ExtResource("2_qecdm")
+stat_id = "water"
+bar = NodePath("VBoxContainer/ProgressBar")
+value_label = NodePath("Percentage")
+
+[node name="Icon" type="Label" parent="SurvivalHUD/Margin/VBoxContainer/WaterRow" unique_id=220006852]
+modulate = Color(0.48713177, 0.81879777, 0.99503785, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "💧"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SurvivalHUD/Margin/VBoxContainer/WaterRow" unique_id=1729853543]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="SurvivalHUD/Margin/VBoxContainer/WaterRow/VBoxContainer" unique_id=162147497]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Water"
+
+[node name="ProgressBar" type="ProgressBar" parent="SurvivalHUD/Margin/VBoxContainer/WaterRow/VBoxContainer" unique_id=1653715669]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_6tc0p")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jgq5c")
+value = 50.0
+show_percentage = false
+
+[node name="Percentage" type="Label" parent="SurvivalHUD/Margin/VBoxContainer/WaterRow" unique_id=1160637903]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g7b7a")
+text = "50"
+
+[node name="EquipmentHUD" type="PanelContainer" parent="." unique_id=516912174]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.8117284
+anchor_bottom = 0.8117284
+offset_left = 50.0
+offset_right = 350.0
+offset_bottom = 92.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qecdm")
+script = ExtResource("3_pef4c")
+metadata/_edit_use_anchors_ = true
+
+[node name="Margin" type="MarginContainer" parent="EquipmentHUD" unique_id=121110384]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EquipmentHUD/Margin" unique_id=329202299]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="OxygenRow" type="HBoxContainer" parent="EquipmentHUD/Margin/VBoxContainer" unique_id=362637171 node_paths=PackedStringArray("bar", "value_label")]
+layout_mode = 2
+script = ExtResource("2_qecdm")
+stat_id = "oxygen"
+bar = NodePath("VBoxContainer/ProgressBar")
+value_label = NodePath("Percentage")
+percent_sign = true
+
+[node name="Icon" type="Label" parent="EquipmentHUD/Margin/VBoxContainer/OxygenRow" unique_id=2047534557]
+modulate = Color(0.5615547, 0.84298575, 0.9965634, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "🫧"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EquipmentHUD/Margin/VBoxContainer/OxygenRow" unique_id=1220128692]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="EquipmentHUD/Margin/VBoxContainer/OxygenRow/VBoxContainer" unique_id=331850471]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Oxygen"
+
+[node name="ProgressBar" type="ProgressBar" parent="EquipmentHUD/Margin/VBoxContainer/OxygenRow/VBoxContainer" unique_id=2134303082]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hsjaf")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4wiq2")
+value = 50.0
+show_percentage = false
+
+[node name="Percentage" type="Label" parent="EquipmentHUD/Margin/VBoxContainer/OxygenRow" unique_id=1586343316]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_qecdm")
+text = "50%"
+
+[node name="EnergyRow" type="HBoxContainer" parent="EquipmentHUD/Margin/VBoxContainer" unique_id=934130494 node_paths=PackedStringArray("bar", "value_label")]
+layout_mode = 2
+script = ExtResource("2_qecdm")
+stat_id = "suit_energy"
+bar = NodePath("VBoxContainer/ProgressBar")
+value_label = NodePath("Percentage")
+percent_sign = true
+
+[node name="Icon" type="Label" parent="EquipmentHUD/Margin/VBoxContainer/EnergyRow" unique_id=1072298312]
+layout_mode = 2
+theme_override_constants/line_spacing = 0
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 24
+text = "⚡"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EquipmentHUD/Margin/VBoxContainer/EnergyRow" unique_id=836790347]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Label" type="Label" parent="EquipmentHUD/Margin/VBoxContainer/EnergyRow/VBoxContainer" unique_id=2097962017]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Energy"
+
+[node name="ProgressBar" type="ProgressBar" parent="EquipmentHUD/Margin/VBoxContainer/EnergyRow/VBoxContainer" unique_id=1215173129]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_pef4c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6qx4q")
+value = 50.0
+show_percentage = false
+
+[node name="Percentage" type="Label" parent="EquipmentHUD/Margin/VBoxContainer/EnergyRow" unique_id=705573951]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g7b7a")
+text = "50%"

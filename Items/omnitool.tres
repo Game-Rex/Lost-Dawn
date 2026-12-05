@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dvvu3j4ctt374"]
+
+[ext_resource type="Script" uid="uid://blp5kqk2nobch" path="res://Scripts/item_data.gd" id="1_bo4lb"]
+
+[resource]
+script = ExtResource("1_bo4lb")
+id = &"omnitool"
+display_name = "OmniTool"
+color = Color(0.58140254, 0.002422517, 0.8291886, 1)
+discardable = false
+metadata/_custom_type_script = "uid://blp5kqk2nobch"
